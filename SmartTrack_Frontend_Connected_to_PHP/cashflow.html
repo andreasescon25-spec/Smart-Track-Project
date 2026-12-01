@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cashflow (In/Out) | Smart Track</title>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<link href="assets/css/backend.css" rel="stylesheet"/></head>
+<body data-page="cashflow">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="dashboard.html"><span class="brand-mark">▥</span><span>Smart Track</span></a>
+<div class="store-select">
+<span class="store-icon">⌂</span>
+<span class="store-copy"><strong class="active-store-name">Loading store…</strong><small class="active-store-location"></small></span>
+<span class="chevrons">⌃<br/>⌄</span>
+</div>
+<p class="nav-label">WORKSPACE</p>
+<nav class="nav">
+<a data-page="dashboard" href="dashboard.html"><span class="nav-icon">⊞</span>Dashboard</a>
+<a data-page="cashflow" href="cashflow.html"><span class="nav-icon">↔</span>Cashflow (In/Out)</a>
+<a data-page="inventory" href="inventory.html"><span class="nav-icon">⬡</span>Inventory &amp; Assets</a>
+<a data-page="credit" href="credit.html"><span class="nav-icon">▤</span>Store Credit (Utang)</a>
+<a data-page="reports" href="reports.html"><span class="nav-icon">▥</span>Reports</a>
+<a data-page="settings" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+</nav>
+<div class="sidebar-bottom"><span class="avatar">AS</span><span><strong id="session-user-name">Loading account…</strong><small id="session-user-role">Store Assistant</small></span><button class="btn btn-text" data-logout="1" type="button">Log out</button></div>
+</aside><main class="main-content">
+<header class="topbar">
+<button aria-label="Open navigation" class="mobile-menu" id="mobileMenu">☰</button>
+<span class="crumb-home">⌂</span><span class="active-store-name"></span>
+<span> </span>
+<span class="crumb-divider">/</span>
+<strong>Cashflow (In/Out)</strong>
+<div class="topbar-right"><span class="top-date" id="currentDate"></span><span class="top-avatar">AS</span></div>
+</header><div class="page-container"><div aria-live="polite" class="app-message" id="app-message" role="status"></div><section class="page-heading"><div><h1>Cashflow Management</h1><p>Track every peso coming in and going out of Santos Mini Mart.</p></div><button class="btn btn-primary" data-modal="cashflowModal">＋ Add Transaction</button></section>
+<div class="tab-row"><button class="tab active" type="button">All Transactions <span>10</span></button><button class="tab" type="button">Cash In (Sales) <span>7</span></button><button class="tab" type="button">Cash Out (Expenses) <span>3</span></button><button class="tab" type="button">Pending Payables <span>3</span></button></div>
+<section class="stats-grid">
+<article class="stat-card"><div class="stat-top"><span>Total Cash In</span><span class="stat-icon positive-text">↙</span></div><strong class="stat-value positive" data-cashflow-stat="0">₱12,480.00</strong><small>7 incoming entries · Sales &amp; collected store credit</small></article>
+<article class="stat-card"><div class="stat-top"><span>Total Cash Out</span><span class="stat-icon negative-text">↗</span></div><strong class="stat-value negative" data-cashflow-stat="1">₱3,840.00</strong><small>3 paid expenses · Restocking, supplies &amp; utilities</small></article>
+<article class="stat-card"><div class="stat-top"><span>Net Cashflow</span><span class="stat-icon">₱</span></div><strong class="stat-value" data-cashflow-stat="2">₱8,640.00</strong><small>Total cash in minus total cash out</small></article>
+</section>
+<section class="panel filter-panel"><div class="panel-heading"><h2>☷　Filters <small class="muted">1 active · Today</small></h2><button class="btn btn-text" id="clearFilters">Clear filters</button></div><div class="filter-grid"><label>Date Range<select id="cashflowDateFilter"><option>Today, Oct 5, 2026</option><option>This week</option><option>This month</option></select></label><label>Payment Method<select id="cashflowMethodFilter"><option>All methods · Cash, GCash, Maya</option><option>Cash</option><option>GCash</option><option>Maya</option></select></label><label>Category<select id="cashflowCategoryFilter"><option>All categories</option><option>Retail sale</option><option>Restocking</option><option>Utilities</option></select></label></div></section>
+<section class="panel table-panel"><div class="panel-heading"><div><h2>All transactions <span class="soft-count">10 entries</span></h2><p>Review recorded cash inflows and outflows.</p></div><input class="search-input" id="cashflowSearch" placeholder="Search transactions..."/></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Date / Time</th><th>Transaction ID</th><th>Category</th><th>Payment Type</th><th>Receipt Photo</th><th>Description</th><th>Amount</th></tr></thead><tbody id="cashflowRows"></tbody></table></div></section>
+<div class="modal-backdrop" id="cashflowModal"><div class="modal"><div class="modal-head"><div><h2>Add Cashflow Transaction</h2><p>Enter the details of the transaction.</p></div><button class="modal-close" data-close="">×</button></div><form class="demo-form" data-api-form="cashflow" id="cashflowForm"><label>Transaction Type<select name="type" required=""><option value="income">Cash In</option><option value="expense">Cash Out</option></select></label><label>Amount (₱)<input min="0.01" name="amount" placeholder="0.00" required="" step="0.01" type="number"/></label><label>Category<input name="category" placeholder="e.g. Retail sale" required=""/></label><label>Payment Method<select name="payment_method"><option>Cash</option><option>GCash</option><option>Maya</option></select></label><label>Description<textarea name="description" placeholder="Transaction details" rows="3"></textarea></label><button class="btn btn-primary btn-block" type="submit">Save Transaction</button></form></div></div>
+</div>
+<footer class="footer">Smart Track · Sales, Inventory and Debt Management System</footer>
+<script src="assets/js/script.js"></script><script defer="True" src="assets/js/backend.js"></script></main>
+</body>
+</html>
