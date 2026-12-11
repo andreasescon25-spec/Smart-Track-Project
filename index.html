@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | Smart Track</title>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<link href="assets/css/backend.css" rel="stylesheet"/></head>
+<body class="login-body">
+<main class="login-shell">
+<section class="login-brand-panel">
+<div class="brand login-brand"><span class="brand-mark">▥</span><span>Smart Track</span></div>
+<div class="login-message">
+<span class="eyebrow">STORE MANAGEMENT MADE SIMPLE</span>
+<h1>Every peso.<br/>Every product.<br/>Every transaction.</h1>
+<p>Manage your store operations in one organized workspace.</p>
+</div>
+<div class="login-panel-footer">Smart Track · Your store, in control.</div>
+</section>
+<section class="login-form-panel">
+<form class="login-form" id="loginForm">
+<div class="mobile-login-brand brand"><span class="brand-mark">▥</span><span>Smart Track</span></div>
+<span class="eyebrow">WELCOME BACK</span>
+<h2>Sign in to your account</h2>
+<p class="muted">Enter your account details to continue.</p>
+<label for="username">Username</label>
+<input autocomplete="username" id="username" name="username" placeholder="Enter your username" required="" type="text"/>
+<label for="password">Password</label>
+<input autocomplete="current-password" id="password" name="password" placeholder="Enter your password" required="" type="password"/>
+<div class="login-options"><label class="check-label"><input type="checkbox"/> Remember me</label><a href="#" onclick="alert('Password recovery will be added in the backend phase.');return false;">Forgot password?</a></div>
+<button class="btn btn-primary btn-large" type="submit">Login to Smart Track</button>
+<p class="demo-note">Sign in using your registered Smart Track account.</p>
+</form>
+<div class="register-switch">
+<p class="muted">New to Smart Track? <button class="link-button" id="showRegister" type="button">Create a store account</button></p>
+</div>
+<form class="login-form hidden" id="registerForm">
+<span class="eyebrow">GET STARTED</span>
+<h2>Create your store account</h2>
+<p class="muted">Register the store assistant and your first store.</p>
+<label for="regFullName">Full name</label><input id="regFullName" name="full_name" required=""/>
+<label for="regStoreName">Store name</label><input id="regStoreName" name="store_name" required=""/>
+<label for="regLocation">Store location</label><input id="regLocation" name="location"/>
+<label for="regUsername">Username</label><input autocomplete="username" id="regUsername" name="username" required=""/>
+<label for="regPassword">Password (at least 8 characters)</label><input autocomplete="new-password" id="regPassword" minlength="8" name="password" required="" type="password"/>
+<button class="btn btn-primary btn-large" type="submit">Create Account</button>
+<p class="muted">Already registered? <button class="link-button" id="showLogin" type="button">Back to login</button></p>
+</form>
+</section>
+</main>
+<script src="assets/js/script.js"></script><script defer="True" src="assets/js/backend.js"></script>
+</body>
+</html>
