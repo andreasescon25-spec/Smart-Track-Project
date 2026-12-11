@@ -1,6 +1,0 @@
-
-.app-message{display:none;margin:0 0 16px;padding:11px 14px;border-radius:8px;font-size:14px}
-.app-message.show{display:block}.app-message.success{background:#e8f7ef;color:#17643a}.app-message.error{background:#fff0ef;color:#a32c25}
-.link-button{border:0;background:none;color:#287bdb;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
-.hidden{display:none!important}.row-actions{display:flex;gap:6px;flex-wrap:wrap}
-.row-actions button{font-size:12px;padding:6px 9px}.empty-state{text-align:center;color:#718096;padding:24px!important}
